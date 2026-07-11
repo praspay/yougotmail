@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Story</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#F7F1E6;
+  --cream-deep:#EEE3CB;
+  --parchment:#F2E9D6;
+  --pink:#C4607E;
+  --pink-soft:#E3B0BE;
+  --red:#9C3540;
+  --blue:#8FAFC7;
+  --blue-deep:#4F6E8C;
+  --teal:#7FAA9E;
+  --teal-deep:#3F7A72;
+  --yellow:#D9B65B;
+  --yellow-deep:#B08A2E;
+  --ink:#3B322C;
+  --ink-soft:#6B5F55;
+  --shadow:0 12px 30px rgba(59,50,44,0.14);
+  --serif:'Fraunces',serif;
+  --sans:'Work Sans',sans-serif;
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:var(--sans);
+  background:var(--cream);
+  color:var(--ink);
+  line-height:1.65;
+  overflow-x:hidden;
+  font-weight:400;
+}
+img{max-width:100%;display:block;}
+button{font-family:inherit;}
+h1,h2,h3{font-family:var(--serif);color:var(--ink);font-weight:500;letter-spacing:0.01em;}
+.eyebrow{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--pink);letter-spacing:0.04em;font-size:0.95rem;}
+:focus-visible{outline:2px solid var(--blue-deep);outline-offset:3px;}
+section{position:relative;padding:90px 20px;}
+.section-inner{max-width:920px;margin:0 auto;}
+.section-title{font-size:clamp(1.8rem,4.5vw,2.6rem);margin-bottom:10px;}
+.section-kicker{display:block;margin-bottom:14px;}
+.section-intro{max-width:560px;color:var(--ink-soft);margin-bottom:44px;}
+
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:0.01ms !important;animation-iteration-count:1 !important;transition-duration:0.01ms !important;scroll-behavior:auto !important;}
+}
+
+@keyframes flutter{
+  0%,100%{transform:translateY(0) rotate(var(--rot,0deg)) scaleX(1);}
+  50%{transform:translateY(-10px) rotate(calc(var(--rot,0deg) + 4deg)) scaleX(0.86);}
+}
+@keyframes drift{
+  0%{transform:translate(0,-10vh) rotate(0deg);opacity:0;}
+  10%{opacity:0.85;}
+  100%{transform:translate(var(--dx,40px),110vh) rotate(220deg);opacity:0.4;}
+}
+@keyframes bloom{
+  0%{opacity:0;transform:scale(0.85) translateY(8px);}
+  100%{opacity:1;transform:scale(1) translateY(0);}
+}
+@keyframes pulse{
+  0%,100%{transform:translateY(0) scale(1);}
+  50%{transform:translateY(-5px) scale(1.035);}
+}
+@keyframes shake{
+  0%,100%{transform:translateX(0);}
+  20%{transform:translateX(-8px);}
+  40%{transform:translateX(7px);}
+  60%{transform:translateX(-5px);}
+  80%{transform:translateX(4px);}
+}
+@keyframes burst{
+  0%{transform:translate(-50%,-50%) rotate(0deg) translateY(0) scale(0.4);opacity:1;}
+  100%{transform:translate(-50%,-50%) rotate(var(--angle)) translateY(calc(var(--dist)*-1)) scale(1);opacity:0;}
+}
+@keyframes glowFlash{
+  0%{opacity:0;transform:translate(-50%,-50%) scale(0.3);}
+  40%{opacity:0.9;}
+  100%{opacity:0;transform:translate(-50%,-50%) scale(2.6);}
+}
+
+.deco-layer{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1;}
+.deco-butterfly{position:absolute;width:38px;height:32px;color:var(--pink);animation:flutter 4.5s ease-in-out infinite;animation-delay:var(--delay,0s);opacity:0.8;}
+.deco-petal{position:absolute;top:-10vh;width:16px;height:24px;color:var(--pink-soft);animation:drift linear infinite;animation-delay:var(--delay,0s);}
+
+.grain{position:fixed;inset:0;z-index:9999;pointer-events:none;opacity:0.05;mix-blend-mode:multiply;}
+
+.vine-divider{position:relative;height:40px;display:flex;align-items:center;justify-content:center;color:var(--teal-deep);opacity:0.55;}
+.vine-divider svg{width:100%;max-width:700px;height:32px;}
+
+.hero{
+  min-height:100svh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:60px 24px;
+  background:linear-gradient(180deg,var(--cream) 0%,var(--cream) 60%,var(--cream-deep) 100%);
+}
+.hero-content{position:relative;z-index:2;}
+.hero-title{font-size:clamp(2.4rem,8vw,4.2rem);font-weight:500;line-height:1.1;margin:14px 0 18px;}
+.hero-sub{font-family:var(--serif);font-style:italic;color:var(--ink-soft);font-size:1.05rem;}
+.hero-seal{width:54px;height:54px;color:var(--red);margin:38px auto 0;animation:pulse 3.4s ease-in-out infinite;}
+.hero-scroll-hint{margin-top:8px;font-size:0.8rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--ink-soft);}
+
+.archive{background:var(--cream-deep);}
+.archive-grid{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:28px;
+  align-items:start;
+  position:relative;
+  z-index:2;
+}
+@media(min-width:640px){.archive-grid{grid-template-columns:repeat(2,1fr);}}
+@media(min-width:980px){.archive-grid{grid-template-columns:repeat(3,1fr);}}
+
+.envelope{
+  --tilt:0deg;
+  background:var(--parchment);
+  border-radius:3px;
+  box-shadow:var(--shadow);
+  transform:rotate(var(--tilt));
+  transition:transform .35s ease;
+  overflow:hidden;
+}
+.envelope:nth-child(6n+1){--tilt:-3deg;}
+.envelope:nth-child(6n+2){--tilt:2.5deg;}
+.envelope:nth-child(6n+3){--tilt:-2deg;}
+.envelope:nth-child(6n+4){--tilt:3.5deg;}
+.envelope:nth-child(6n+5){--tilt:-4deg;}
+.envelope:nth-child(6n+6){--tilt:1.5deg;}
+.envelope:hover{transform:rotate(0deg) translateY(-5px);}
+
+.envelope-face{
+  position:relative;
+  height:170px;
+  perspective:900px;
+  background:linear-gradient(140deg,var(--cream) 0%,var(--parchment) 100%);
+  border-bottom:1px solid rgba(59,50,44,0.08);
+}
+.envelope-flap{
+  position:absolute;inset:0;
+  background:linear-gradient(140deg,var(--cream-deep),var(--parchment));
+  clip-path:polygon(0 0,50% 58%,100% 0);
+  transform-origin:top;
+  transition:transform .55s cubic-bezier(.6,0,.4,1);
+}
+.envelope.open .envelope-flap{transform:rotateX(-165deg);}
+.seal-trigger{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:58px;height:58px;border:none;background:none;cursor:pointer;
+  color:var(--red);z-index:3;
+}
+.seal-trigger svg{width:100%;height:100%;filter:drop-shadow(0 3px 4px rgba(0,0,0,.25));transition:transform .25s ease;}
+.seal-trigger:hover svg{transform:scale(1.08) rotate(-4deg);}
+.envelope-date{
+  position:absolute;bottom:10px;left:14px;z-index:3;
+  font-family:var(--serif);font-style:italic;font-size:0.8rem;color:var(--ink-soft);
+}
+.envelope-letter{max-height:0;overflow:hidden;transition:max-height .6s ease;background:var(--cream);}
+.envelope.open .envelope-letter{max-height:640px;}
+.envelope-letter-inner{padding:22px;}
+.envelope-letter-title{font-size:1.15rem;margin-bottom:8px;}
+.envelope-letter-text{color:var(--ink-soft);font-size:0.94rem;margin-bottom:14px;}
+
+.photo-frame{position:relative;width:100%;aspect-ratio:4/3;border-radius:2px;overflow:hidden;background:var(--cream-deep);margin-bottom:14px;}
+.photo-frame img{width:100%;height:100%;object-fit:cover;}
+.photo-frame img.broken{display:none;}
+.photo-fallback{display:none;position:absolute;inset:0;align-items:center;justify-content:center;border:1.5px dashed var(--blue-deep);color:var(--ink-soft);font-family:var(--serif);font-style:italic;font-size:0.9rem;}
+.photo-frame img.broken ~ .photo-fallback{display:flex;}
+
+.garden{
+  background:radial-gradient(ellipse at 30% 20%,rgba(127,170,158,0.35),transparent 60%),
+             linear-gradient(180deg,var(--cream) 0%,#E1EFEC 45%,#D7E9E4 100%);
+  min-height:640px;
+}
+.garden-field{position:relative;height:480px;max-width:900px;margin:0 auto;}
+.garden-butterfly{
+  position:absolute;width:56px;height:48px;color:var(--pink);
+  cursor:pointer;background:none;border:none;padding:0;
+  animation:flutter 3.8s ease-in-out infinite;animation-delay:var(--delay,0s);
+  transition:transform .5s cubic-bezier(.4,0,.2,1);
+  z-index:2;
+}
+.garden-butterfly:nth-child(3n+1){color:var(--pink);}
+.garden-butterfly:nth-child(3n+2){color:var(--blue-deep);}
+.garden-butterfly:nth-child(3n+3){color:var(--yellow-deep);}
+.garden-butterfly.revealed{transform:translate(26px,-34px) rotate(18deg) scale(0.9);animation-play-state:paused;}
+.trait-label{
+  position:absolute;top:100%;left:50%;transform:translateX(-50%);
+  margin-top:10px;width:150px;text-align:center;
+  font-family:var(--serif);font-style:italic;font-size:0.85rem;color:var(--teal-deep);
+  opacity:0;transition:opacity .5s ease .1s;pointer-events:none;
+}
+.garden-butterfly.revealed .trait-label{opacity:1;}
+
+.escape{background:var(--cream-deep);text-align:center;}
+.vault-frame{
+  position:relative;max-width:520px;margin:0 auto;
+  border:3px double var(--blue-deep);border-radius:6px;
+  padding:48px 26px;background:var(--parchment);box-shadow:var(--shadow);
+}
+.vault-frame.shake{animation:shake .5s ease;}
+.vault-corner{position:absolute;width:34px;height:34px;color:var(--blue-deep);opacity:0.8;}
+.vault-corner.tl{top:8px;left:8px;transform:rotate(0deg);}
+.vault-corner.tr{top:8px;right:8px;transform:rotate(90deg);}
+.vault-corner.bl{bottom:8px;left:8px;transform:rotate(-90deg);}
+.vault-corner.br{bottom:8px;right:8px;transform:rotate(180deg);}
+.vault-door-content{transition:opacity .5s ease, transform .6s ease;}
+.rune-row{display:flex;justify-content:center;gap:16px;margin:30px 0 14px;flex-wrap:wrap;}
+.rune-btn{
+  width:60px;height:60px;border-radius:50%;
+  border:2px solid var(--teal-deep);background:var(--cream);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--teal-deep);cursor:pointer;
+  transition:transform .2s ease, background .25s ease, color .25s ease;
+}
+.rune-btn svg{width:30px;height:30px;}
+.rune-btn:hover{transform:translateY(-3px);}
+.rune-btn.pressed{background:var(--yellow);color:var(--cream);border-color:var(--yellow);}
+.vault-status{min-height:26px;font-family:var(--serif);font-style:italic;color:var(--pink);margin-top:6px;}
+.vault-frame.unlocked .vault-door-content{opacity:0;transform:scale(0.92) rotateY(20deg);pointer-events:none;position:absolute;inset:0;}
+.vault-note{opacity:0;max-height:0;overflow:hidden;transition:opacity .7s ease .1s, max-height .7s ease;}
+.vault-frame.unlocked .vault-note{opacity:1;max-height:400px;}
+.vault-note-inner{padding-top:4px;}
+.vault-note-inner p{font-family:var(--serif);font-size:1.1rem;font-style:italic;color:var(--ink);}
+
+.letter{
+  background:var(--parchment);
+  padding:110px 20px;
+  clip-path:polygon(0% 1.5%,3% 0%,7% 2%,11% 0%,15% 1.5%,19% 0%,23% 2%,27% 0%,31% 1.5%,35% 0%,39% 2%,43% 0%,47% 1.5%,51% 0%,55% 2%,59% 0%,63% 1.5%,67% 0%,71% 2%,75% 0%,79% 1.5%,83% 0%,87% 2%,91% 0%,95% 1.5%,100% 0%,100% 98.5%,97% 100%,93% 98%,89% 100%,85% 98.5%,81% 100%,77% 98%,73% 100%,69% 98.5%,65% 100%,61% 98%,57% 100%,53% 98.5%,49% 100%,45% 98%,41% 100%,37% 98.5%,33% 100%,29% 98%,25% 100%,21% 98.5%,17% 100%,13% 98%,9% 100%,5% 98.5%,1% 100%,0% 98.5%);
+}
+.letter-inner{max-width:620px;margin:0 auto;}
+.letter-line{
+  font-family:var(--serif);font-size:clamp(1.05rem,2.4vw,1.35rem);
+  color:var(--ink);margin-bottom:22px;
+  opacity:0;transform:translateY(16px);
+  transition:opacity .8s ease,transform .8s ease;
+  transition-delay:calc(var(--i,0) * 90ms);
+}
+.letter-line.visible{opacity:1;transform:translateY(0);}
+.letter-line.closing-line{font-style:italic;color:var(--pink);margin-top:36px;}
+.continue-trigger{
+  display:flex;align-items:center;gap:10px;margin:44px auto 0;
+  background:none;border:none;cursor:pointer;color:var(--pink);
+  font-family:var(--serif);font-style:italic;font-size:1rem;
+}
+.continue-trigger svg{width:26px;height:26px;}
+
+.modal{
+  position:fixed;inset:0;z-index:200;
+  display:flex;align-items:center;justify-content:center;padding:20px;
+  opacity:0;pointer-events:none;
+  transition:opacity .6s ease;
+}
+.modal.active{opacity:1;pointer-events:auto;}
+.modal-backdrop{
+  position:absolute;inset:0;
+  background:rgba(37,30,26,0.68);
+  backdrop-filter:blur(7px);
+}
+.modal-vignette{
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse at center,transparent 38%,rgba(20,16,14,0.45) 100%);
+  pointer-events:none;
+}
+.modal-deco{position:absolute;inset:0;overflow:hidden;}
+.modal-deco .deco-butterfly.far{opacity:0.35;filter:blur(1px);}
+.modal-content{
+  position:relative;z-index:2;width:100%;max-width:440px;min-height:360px;
+  background:var(--cream);border-radius:16px;
+  box-shadow:0 30px 70px rgba(0,0,0,0.4), inset 0 0 0 2px var(--blue-deep);
+  padding:50px 32px 40px;text-align:center;
+  transform:scale(0.8);transition:transform .6s cubic-bezier(.34,1.56,.64,1);
+  overflow:hidden;
+}
+.modal-content::before{
+  content:"";position:absolute;inset:9px;
+  border:1px solid rgba(160,127,62,0.4);border-radius:10px;
+  pointer-events:none;
+}
+.modal.active .modal-content{transform:scale(1);}
+.modal-corner{position:absolute;width:26px;height:26px;color:var(--blue-deep);opacity:0.85;z-index:3;}
+.modal-corner.tl{top:6px;left:6px;}
+.modal-corner.tr{top:6px;right:6px;transform:rotate(90deg);}
+.modal-corner.bl{bottom:6px;left:6px;transform:rotate(-90deg);}
+.modal-corner.br{bottom:6px;right:6px;transform:rotate(180deg);}
+
+.modal-seal-stage{
+  position:relative;overflow:visible;
+  max-height:280px;opacity:1;
+  transition:opacity .55s ease, max-height .55s ease, margin .55s ease;
+}
+.modal-content.opened .modal-seal-stage{
+  max-height:0;opacity:0;margin-bottom:0;pointer-events:none;
+}
+.seal-glow{
+  position:absolute;top:44px;left:50%;width:200px;height:200px;
+  background:radial-gradient(circle,rgba(198,161,91,0.55),transparent 70%);
+  opacity:0;pointer-events:none;
+}
+.modal-content.opened .seal-glow{animation:glowFlash .9s ease-out forwards;}
+.modal-big-seal{
+  width:84px;height:84px;color:var(--red);
+  filter:drop-shadow(0 4px 6px rgba(0,0,0,.3));
+  animation:pulse 2.4s ease-in-out infinite;
+  transition:opacity .45s ease, transform .45s ease;
+}
+.modal-content.opened .modal-big-seal{opacity:0;transform:scale(1.3) rotate(10deg);animation:none;}
+.modal-seal-caption{
+  font-family:var(--serif);font-style:italic;color:var(--ink-soft);
+  font-size:0.9rem;margin-top:14px;
+  transition:opacity .35s ease;
+}
+.modal-content.opened .modal-seal-caption{opacity:0;}
+
+.question-stage{
+  max-height:0;opacity:0;overflow:hidden;
+  transform:translateY(12px);
+  transition:opacity .7s ease .2s, transform .7s ease .2s, max-height .7s ease .2s;
+}
+.modal-content.opened .question-stage{max-height:520px;opacity:1;transform:translateY(0);}
+.modal.celebrating .question-stage{display:none;}
+.modal-flourish{width:84px;height:16px;color:var(--blue-deep);opacity:0.75;display:block;margin:0 auto 22px;}
+.modal-eyebrow{display:block;margin-bottom:6px;}
+.modal-question{font-size:clamp(1.5rem,4.5vw,2rem);margin-bottom:8px;line-height:1.3;}
+.modal-question-sub{font-family:var(--serif);font-style:italic;color:var(--ink-soft);font-size:0.9rem;margin-bottom:30px;display:block;}
+.modal-buttons{position:relative;display:flex;gap:18px;justify-content:center;min-height:60px;}
+.btn{
+  font-family:var(--sans);font-weight:500;font-size:1rem;
+  min-width:128px;padding:14px 0;border-radius:30px;cursor:pointer;
+  background:var(--cream);color:var(--ink);
+  border:2px solid var(--blue-deep);
+  transition:transform .18s ease, box-shadow .2s ease, background .2s ease;
+}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(160,127,62,0.3);background:var(--cream-deep);}
+.btn-no{
+  transition:left .28s cubic-bezier(.34,1.56,.64,1), top .28s cubic-bezier(.34,1.56,.64,1), transform .18s ease, box-shadow .2s ease, background .2s ease;
+}
+.btn-no.dodging{position:absolute;}
+
+.modal-close{
+  display:none;position:absolute;top:16px;right:16px;z-index:4;
+  width:32px;height:32px;border-radius:50%;
+  border:1.5px solid var(--blue-deep);background:var(--cream);
+  color:var(--ink-soft);font-family:var(--sans);font-size:1.1rem;line-height:1;
+  align-items:center;justify-content:center;cursor:pointer;
+  transition:transform .18s ease, background .2s ease;
+}
+.modal.celebrating .modal-close{display:flex;}
+.modal-close:hover{transform:rotate(90deg);background:var(--cream-deep);}
+
+.celebration{position:relative;display:none;}
+.modal.celebrating .celebration{display:block;animation:bloom .8s ease forwards;}
+.celebration-glow{
+  position:absolute;top:-16px;left:50%;width:240px;height:240px;
+  transform:translate(-50%,-50%);
+  background:radial-gradient(circle,rgba(198,161,91,0.5),transparent 70%);
+  pointer-events:none;
+}
+.celebration-heart{width:44px;height:44px;color:var(--red);margin:0 auto 18px;display:block;animation:pulse 2.4s ease-in-out infinite;}
+.celebration-text{font-family:var(--serif);font-size:1.2rem;line-height:1.55;position:relative;}
+.celebration-names{font-family:var(--serif);font-style:italic;color:var(--pink);margin-top:6px;font-size:1.15rem;position:relative;}
+.celebration-hint{
+  margin-top:26px;font-size:0.78rem;letter-spacing:0.04em;color:var(--ink-soft);
+  opacity:0;animation:bloom .8s ease forwards;animation-delay:.9s;
+}
+.burst-container{position:absolute;inset:0;pointer-events:none;}
+.burst-petal{position:absolute;left:50%;top:42%;width:20px;height:30px;animation:burst 1s ease-out forwards;animation-delay:var(--delay,0s);}
+
+@media(max-width:480px){
+  section{padding:70px 16px;}
+  .garden-field{height:560px;}
+  .vault-frame{padding:38px 18px;}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+  <filter id="grain-filter">
+    <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch" result="n"/>
+    <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.55 0"/>
+  </filter>
+
+  <symbol id="i-butterfly" viewBox="0 0 120 100">
+    <g fill="currentColor">
+      <path d="M60,50 C42,12 12,16 8,36 C5,54 30,60 60,50 Z"/>
+      <path d="M60,50 C46,74 20,80 15,65 C11,52 34,47 60,50 Z" opacity="0.85"/>
+      <path d="M60,50 C78,12 108,16 112,36 C115,54 90,60 60,50 Z"/>
+      <path d="M60,50 C74,74 100,80 105,65 C109,52 86,47 60,50 Z" opacity="0.85"/>
+    </g>
+    <line x1="60" y1="34" x2="60" y2="66" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+    <path d="M60,37 C55,29 50,27 45,29" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M60,37 C65,29 70,27 75,29" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+  </symbol>
+
+  <symbol id="i-petal" viewBox="0 0 40 60">
+    <path d="M20,2 C34,17 34,44 20,58 C6,44 6,17 20,2 Z" fill="currentColor"/>
+    <path d="M20,7 L20,53" stroke="rgba(0,0,0,0.1)" stroke-width="1"/>
+  </symbol>
+
+  <symbol id="i-flower" viewBox="0 0 100 100">
+    <g fill="currentColor">
+      <circle cx="50" cy="28" r="17"/>
+      <circle cx="72" cy="44" r="17"/>
+      <circle cx="63" cy="70" r="17"/>
+      <circle cx="37" cy="70" r="17"/>
+      <circle cx="28" cy="44" r="17"/>
+    </g>
+    <circle cx="50" cy="49" r="10" fill="var(--yellow)"/>
+  </symbol>
+
+  <symbol id="i-heart" viewBox="0 0 100 90">
+    <path d="M50,85 C10,60 0,30 20,15 C35,4 48,15 50,26 C52,15 65,4 80,15 C100,30 90,60 50,85 Z" fill="currentColor"/>
+  </symbol>
+
+  <symbol id="i-seal" viewBox="0 0 100 100">
+    <circle cx="50" cy="50" r="46" fill="currentColor"/>
+    <circle cx="50" cy="50" r="46" fill="none" stroke="rgba(0,0,0,0.18)" stroke-width="2"/>
+    <path d="M30,56 C34,34 66,34 70,56 M38,62 Q50,71 62,62" fill="none" stroke="rgba(255,255,255,0.6)" stroke-width="3.5" stroke-linecap="round"/>
+  </symbol>
+
+  <symbol id="i-flourish" viewBox="0 0 200 40">
+    <path d="M0,20 C40,0 60,40 100,20 C140,0 160,40 200,20" fill="none" stroke="currentColor" stroke-width="2"/>
+    <circle cx="100" cy="20" r="3.5" fill="currentColor"/>
+  </symbol>
+
+  <symbol id="i-vine" viewBox="0 0 300 50" preserveAspectRatio="none">
+    <path d="M0,25 C30,5 60,45 90,25 C120,5 150,45 180,25 C210,5 240,45 270,25 C285,15 295,20 300,25" fill="none" stroke="currentColor" stroke-width="2"/>
+    <path d="M45,15 C50,5 60,4 64,10" fill="none" stroke="currentColor" stroke-width="1.6"/>
+    <path d="M135,15 C140,5 150,4 154,10" fill="none" stroke="currentColor" stroke-width="1.6"/>
+    <path d="M225,15 C230,5 240,4 244,10" fill="none" stroke="currentColor" stroke-width="1.6"/>
+  </symbol>
+</defs>
+</svg>
+
+<div class="grain" style="filter:url(#grain-filter);"></div>
+
+<section class="hero" id="hero">
+  <div class="deco-layer" aria-hidden="true">
+    <svg class="deco-butterfly" style="top:14%;left:10%;--delay:0s;--rot:-8deg;"><use href="#i-butterfly"/></svg>
+    <svg class="deco-butterfly" style="top:60%;left:82%;--delay:.6s;--rot:6deg;color:var(--teal-deep);"><use href="#i-butterfly"/></svg>
+    <svg class="deco-butterfly" style="top:22%;left:78%;--delay:1.2s;--rot:-4deg;color:var(--yellow-deep);"><use href="#i-butterfly"/></svg>
+    <svg class="deco-butterfly" style="top:70%;left:16%;--delay:1.8s;--rot:10deg;"><use href="#i-butterfly"/></svg>
+    <svg class="deco-petal" style="left:20%;animation-duration:9s;--delay:0s;--dx:30px;"><use href="#i-petal"/></svg>
+    <svg class="deco-petal" style="left:50%;animation-duration:11s;--delay:2s;--dx:-40px;color:var(--yellow);"><use href="#i-petal"/></svg>
+    <svg class="deco-petal" style="left:75%;animation-duration:8s;--delay:4s;--dx:20px;color:var(--blue);"><use href="#i-petal"/></svg>
+    <svg class="deco-petal" style="left:35%;animation-duration:10s;--delay:6s;--dx:-25px;color:var(--teal);"><use href="#i-petal"/></svg>
+  </div>
+  <div class="hero-content">
+    <span class="eyebrow">what could it be...</span>
+    <h1 class="hero-title">If I tell you a secret, will you keep it?</h1>
+    <p class="hero-sub">here goes...</p>
+    <svg class="hero-seal"><use href="#i-seal"/></svg>
+    <p class="hero-scroll-hint">↓</p>
+  </div>
+</section>
+
+<div class="vine-divider" aria-hidden="true"><svg viewBox="0 0 300 50" style="color:var(--teal-deep);"><use href="#i-vine"/></svg></div>
+
+<section class="archive" id="archive">
+  <div class="section-inner">
+    <span class="eyebrow section-kicker">a trip down memory lane</span>
+    <h2 class="section-title">The Memory Archive</h2>
+    <p class="section-intro">Every envelope holds a moment we sealed away. Tap the wax to open one.</p>
+
+    <div class="archive-grid">
+      <article class="envelope">
+        <div class="envelope-face">
+          <div class="envelope-flap"></div>
+          <button class="seal-trigger" aria-label="Open this memory"><svg><use href="#i-seal"/></svg></button>
+          <span class="envelope-date">Foundation Beach Hangout</span>
+        </div>
+        <div class="envelope-letter">
+          <div class="envelope-letter-inner">
+            <div class="photo-frame">
+              <img src="us2.jpg" alt="" onerror="this.classList.add('broken')">
+              <div class="photo-fallback">add a photo</div>
+            </div>
+            <h3 class="envelope-letter-title">The Day We Got Closer</h3>
+            <p class="envelope-letter-text">I remember this was the day where we really got to know each other on a deeper level even as friends.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="envelope">
+        <div class="envelope-face">
+          <div class="envelope-flap"></div>
+          <button class="seal-trigger" aria-label="Open this memory"><svg><use href="#i-seal"/></svg></button>
+          <span class="envelope-date">Graduation Pictorial</span>
+        </div>
+        <div class="envelope-letter">
+          <div class="envelope-letter-inner">
+            <div class="photo-frame">
+              <img src="us4.jpg" alt="" onerror="this.classList.add('broken')">
+              <div class="photo-fallback">add a photo</div>
+            </div>
+            <h3 class="envelope-letter-title">My Favorite Polaroid of Us</h3>
+            <p class="envelope-letter-text">I really really like this photo of us.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="envelope">
+        <div class="envelope-face">
+          <div class="envelope-flap"></div>
+          <button class="seal-trigger" aria-label="Open this memory"><svg><use href="#i-seal"/></svg></button>
+          <span class="envelope-date">Group Photo</span>
+        </div>
+        <div class="envelope-letter">
+          <div class="envelope-letter-inner">
+            <div class="photo-frame">
+              <img src="us6.jpeg" alt="" onerror="this.classList.add('broken')">
+              <div class="photo-fallback">add a photo</div>
+            </div>
+            <h3 class="envelope-letter-title">We're so quirky</h3>
+            <p class="envelope-letter-text">I added this just cause it has so much going on all at once. I love it!</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="envelope">
+        <div class="envelope-face">
+          <div class="envelope-flap"></div>
+          <button class="seal-trigger" aria-label="Open this memory"><svg><use href="#i-seal"/></svg></button>
+          <span class="envelope-date">Game Expo</span>
+        </div>
+        <div class="envelope-letter">
+          <div class="envelope-letter-inner">
+            <div class="photo-frame">
+              <img src="us1.jpg" alt="" onerror="this.classList.add('broken')">
+              <div class="photo-fallback">add a photo</div>
+            </div>
+            <h3 class="envelope-letter-title">Look at us!</h3>
+            <p class="envelope-letter-text">This day is one of the core memories I have of us. I would go 3 more days as long as we're together.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="envelope">
+        <div class="envelope-face">
+          <div class="envelope-flap"></div>
+          <button class="seal-trigger" aria-label="Open this memory"><svg><use href="#i-seal"/></svg></button>
+          <span class="envelope-date">Our Little One</span>
+        </div>
+        <div class="envelope-letter">
+          <div class="envelope-letter-inner">
+            <div class="photo-frame">
+              <img src="us3.jpg" alt="" onerror="this.classList.add('broken')">
+              <div class="photo-fallback">add a photo</div>
+            </div>  
+            <h3 class="envelope-letter-title">The moment of truth</h3>
+            <p class="envelope-letter-text">I remember this day was so nerve wracking for us, but now we're blessed with our little one! SO CUTE!!!</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="envelope">
+        <div class="envelope-face">
+          <div class="envelope-flap"></div>
+          <button class="seal-trigger" aria-label="Open this memory"><svg><use href="#i-seal"/></svg></button>
+          <span class="envelope-date">Meet the Family</span>
+        </div>
+        <div class="envelope-letter">
+          <div class="envelope-letter-inner">
+            <div class="photo-frame">
+              <img src="us5.jpeg" alt="" onerror="this.classList.add('broken')">
+              <div class="photo-fallback">add a photo</div>
+            </div>
+            <h3 class="envelope-letter-title">Claw Machine Memories</h3>
+            <p class="envelope-letter-text">This was the day our parents met each other, and also the day we went home with two whole bags of plushies!</p>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<div class="vine-divider" aria-hidden="true"><svg viewBox="0 0 300 50" style="color:var(--teal-deep);"><use href="#i-vine"/></svg></div>
+
+<section class="garden" id="garden">
+  <div class="section-inner">
+    <span class="eyebrow section-kicker">channel your inner entomologist</span>
+    <h2 class="section-title">The Butterfly Garden</h2>
+    <p class="section-intro">Every one of these is something I love about you. Chase one and see.</p>
+    <div class="garden-field" id="garden-field">
+      <button class="garden-butterfly" style="top:8%;left:6%;--delay:0s;"><svg viewBox="0 0 120 100" style="width:100%;height:100%;"><use href="#i-butterfly"/></svg><span class="trait-label"></span></button>
+      <button class="garden-butterfly" style="top:20%;left:34%;--delay:.4s;"><svg viewBox="0 0 120 100" style="width:100%;height:100%;"><use href="#i-butterfly"/></svg><span class="trait-label"></span></button>
+      <button class="garden-butterfly" style="top:5%;left:64%;--delay:.8s;"><svg viewBox="0 0 120 100" style="width:100%;height:100%;"><use href="#i-butterfly"/></svg><span class="trait-label"></span></button>
+      <button class="garden-butterfly" style="top:30%;left:86%;--delay:1.2s;"><svg viewBox="0 0 120 100" style="width:100%;height:100%;"><use href="#i-butterfly"/></svg><span class="trait-label"></span></button>
+      <button class="garden-butterfly" style="top:48%;left:16%;--delay:1.6s;"><svg viewBox="0 0 120 100" style="width:100%;height:100%;"><use href="#i-butterfly"/></svg><span class="trait-label"></span></button>
+      <button class="garden-butterfly" style="top:55%;left:48%;--delay:2s;"><svg viewBox="0 0 120 100" style="width:100%;height:100%;"><use href="#i-butterfly"/></svg><span class="trait-label"></span></button>
+      <button class="garden-butterfly" style="top:44%;left:74%;--delay:2.4s;"><svg viewBox="0 0 120 100" style="width:100%;height:100%;"><use href="#i-butterfly"/></svg><span class="trait-label"></span></button>
+      <button class="garden-butterfly" style="top:72%;left:30%;--delay:2.8s;"><svg viewBox="0 0 120 100" style="width:100%;height:100%;"><use href="#i-butterfly"/></svg><span class="trait-label"></span></button>
+      <button class="garden-butterfly" style="top:76%;left:60%;--delay:3.2s;"><svg viewBox="0 0 120 100" style="width:100%;height:100%;"><use href="#i-butterfly"/></svg><span class="trait-label"></span></button>
+    </div>
+  </div>
+</section>
+
+<div class="vine-divider" aria-hidden="true"><svg viewBox="0 0 300 50" style="color:var(--teal-deep);"><use href="#i-vine"/></svg></div>
+
+<section class="escape" id="escape">
+  <div class="section-inner">
+    <span class="eyebrow section-kicker">my escape room duo</span>
+    <h2 class="section-title">A Puzzle, Like Always</h2>
+    <p class="section-intro" style="margin-left:auto;margin-right:auto;">You always did like solving me. Press the four in the right order.</p>
+
+    <div class="vault-frame" id="vault-frame">
+      <svg class="vault-corner tl"><use href="#i-flourish"/></svg>
+      <svg class="vault-corner tr"><use href="#i-flourish"/></svg>
+      <svg class="vault-corner bl"><use href="#i-flourish"/></svg>
+      <svg class="vault-corner br"><use href="#i-flourish"/></svg>
+
+      <div class="vault-door-content">
+        <p class="eyebrow">we're locked together...</p>
+        <div class="rune-row">
+          <button class="rune-btn" data-symbol="flower" aria-label="Flower"><svg><use href="#i-flower"/></svg></button>
+          <button class="rune-btn" data-symbol="butterfly" aria-label="Butterfly"><svg viewBox="0 0 120 100"><use href="#i-butterfly"/></svg></button>
+          <button class="rune-btn" data-symbol="seal" aria-label="Wax seal"><svg><use href="#i-seal"/></svg></button>
+          <button class="rune-btn" data-symbol="heart" aria-label="Heart"><svg><use href="#i-heart"/></svg></button>
+        </div>
+        <p class="vault-status" id="vault-status"></p>
+      </div>
+
+      <div class="vault-note" id="vault-note">
+        <div class="vault-note-inner">
+          <p>You've always been the one who figures me out before I've figured out myself. This is a reminder that between you and me there is no ESCAPE, and we will always have ROOM to grow together.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="vine-divider" aria-hidden="true"><svg viewBox="0 0 300 50" style="color:var(--teal-deep);"><use href="#i-vine"/></svg></div>
+
+<section class="letter" id="letter">
+  <div class="letter-inner">
+    <p class="letter-line" style="--i:0;">Hi love, we've come a long way together. We've had our ups and downs, but we've always persevered. I love everything about you. I never knew that the person that would me the happiest had always been so close to me.</p>
+    <p class="letter-line" style="--i:1;">With you everything just makes sense. You make it so easy to fall in love. You're so perfect to me.</p>
+    <p class="letter-line" style="--i:2;">I know we've taken our time to get here, but it's been worth every moment.</p>
+    <p class="letter-line closing-line" style="--i:3;">...and so I have to ask you something.</p>
+    <button class="continue-trigger" onclick="showQuestion()">
+      <svg><use href="#i-flourish"/></svg>
+      <span>here we go...</span>
+    </button>
+  </div>
+</section>
+
+<div class="modal" id="question-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-label="A question">
+  <div class="modal-backdrop"></div>
+  <div class="modal-vignette" aria-hidden="true"></div>
+  <div class="modal-deco" aria-hidden="true">
+    <svg class="deco-butterfly far" style="top:8%;left:6%;--delay:0s;width:30px;height:26px;"><use href="#i-butterfly"/></svg>
+    <svg class="deco-butterfly" style="top:14%;left:82%;--delay:.7s;color:var(--yellow-deep);"><use href="#i-butterfly"/></svg>
+    <svg class="deco-butterfly far" style="top:72%;left:12%;--delay:1.4s;color:var(--teal-deep);width:28px;height:24px;"><use href="#i-butterfly"/></svg>
+    <svg class="deco-butterfly" style="top:76%;left:78%;--delay:2.1s;color:var(--teal-deep);"><use href="#i-butterfly"/></svg>
+    <svg class="deco-petal" style="left:20%;animation-duration:9s;--delay:.5s;color:var(--blue);"><use href="#i-petal"/></svg>
+    <svg class="deco-petal" style="left:78%;animation-duration:10s;--delay:2s;color:var(--yellow);"><use href="#i-petal"/></svg>
+    <svg class="deco-petal" style="left:50%;animation-duration:11s;--delay:4s;color:var(--teal);"><use href="#i-petal"/></svg>
+  </div>
+  <div class="modal-content" id="modal-content">
+    <svg class="modal-corner tl"><use href="#i-flourish"/></svg>
+    <svg class="modal-corner tr"><use href="#i-flourish"/></svg>
+    <svg class="modal-corner bl"><use href="#i-flourish"/></svg>
+    <svg class="modal-corner br"><use href="#i-flourish"/></svg>
+    <button class="modal-close" id="modal-close" aria-label="Close and look back through the page">&times;</button>
+
+    <div class="burst-container" id="burst-container"></div>
+
+    <div class="modal-seal-stage">
+      <div class="seal-glow" aria-hidden="true"></div>
+      <svg class="modal-big-seal"><use href="#i-seal"/></svg>
+      <p class="modal-seal-caption">a question, sealed in wax</p>
+    </div>
+
+    <div class="question-stage">
+      <svg class="modal-flourish" aria-hidden="true"><use href="#i-flourish"/></svg>
+      <span class="eyebrow modal-eyebrow">we took our time but...</span>
+      <h2 class="modal-question">Will you officially be my girlfriend?</h2>
+      <span class="modal-question-sub">pls, pleaseee, PLEASEEEE</span>
+      <div class="modal-buttons">
+        <button class="btn btn-yes" id="yes-btn">Yes</button>
+        <button class="btn btn-no" id="no-btn">No</button>
+      </div>
+    </div>
+
+    <div class="celebration">
+      <div class="celebration-glow" aria-hidden="true"></div>
+      <svg class="celebration-heart"><use href="#i-heart"/></svg>
+      <p class="celebration-text">You always make me so HAPPY. <br> I LOVE YOU SO MUCH!</p>
+      <svg class="modal-flourish" aria-hidden="true"><use href="#i-flourish"/></svg>
+      <p class="celebration-names">Riri &amp; JM</p>
+      <p class="celebration-hint"></p>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var revealObserver = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){
+        entry.target.classList.add('visible');
+        if(entry.target.classList.contains('closing-line')){
+          setTimeout(showQuestion, 1000);
+        }
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, {threshold:0.5});
+  document.querySelectorAll('.letter-line').forEach(function(el){ revealObserver.observe(el); });
+
+  document.querySelectorAll('.envelope').forEach(function(env){
+    var trigger = env.querySelector('.seal-trigger');
+    trigger.addEventListener('click', function(){ env.classList.toggle('open'); });
+  });
+
+  var butterflyTraits = [
+    "I love the way you treat me.",
+    "I love how patient and caring you are.",
+    "I love how she notices small things.",
+    "I love the way you make me feel safe and loved.",
+    "I love how quirky and fun you are.",
+    "I love your humor.",
+    "I love how you always check up on me.",
+    "I love how you make me feel like I can be myself.",
+    "I just love how you are."
+  ];
+  document.querySelectorAll('.garden-butterfly').forEach(function(b, i){
+    var label = b.querySelector('.trait-label');
+    label.textContent = butterflyTraits[i % butterflyTraits.length];
+    function reveal(){ b.classList.add('revealed'); }
+    b.addEventListener('mouseenter', reveal);
+    b.addEventListener('click', reveal);
+    b.addEventListener('touchstart', reveal, {passive:true});
+  });
+
+  var CORRECT_SEQUENCE = ['flower','butterfly','seal','heart'];
+  var inputSeq = [];
+  var vaultFrame = document.getElementById('vault-frame');
+  var vaultStatus = document.getElementById('vault-status');
+  document.querySelectorAll('.rune-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      if(vaultFrame.classList.contains('unlocked')) return;
+      btn.classList.add('pressed');
+      setTimeout(function(){ btn.classList.remove('pressed'); }, 220);
+      inputSeq.push(btn.dataset.symbol);
+      if(inputSeq.length === CORRECT_SEQUENCE.length){
+        var correct = inputSeq.every(function(v,i){ return v === CORRECT_SEQUENCE[i]; });
+        if(correct){
+          vaultFrame.classList.add('unlocked');
+          vaultStatus.textContent = '';
+        } else {
+          vaultStatus.textContent = 'not quite... try again.';
+          vaultFrame.classList.add('shake');
+          setTimeout(function(){ vaultFrame.classList.remove('shake'); }, 500);
+        }
+        inputSeq = [];
+      }
+    });
+  });
+
+  var modal = document.getElementById('question-modal');
+  var modalContent = modal.querySelector('.modal-content');
+  var noBtn = document.getElementById('no-btn');
+  var yesBtn = document.getElementById('yes-btn');
+  var dodgeCount = 0;
+  var dodging = false;
+
+  window.showQuestion = function(){
+    if(modal.classList.contains('active')) return;
+    modal.classList.add('active');
+    modal.setAttribute('aria-hidden','false');
+    setTimeout(function(){ modalContent.classList.add('opened'); }, 1200);
+  };
+  document.querySelectorAll('.continue-trigger').forEach(function(b){
+    b.addEventListener('click', showQuestion);
+  });
+
+  function dodgeNo(){
+    if(!noBtn.classList.contains('dodging')){
+      var initRect = noBtn.getBoundingClientRect();
+      var initParent = modalContent.getBoundingClientRect();
+      noBtn.style.left = (initRect.left - initParent.left) + 'px';
+      noBtn.style.top = (initRect.top - initParent.top) + 'px';
+      noBtn.classList.add('dodging');
+    }
+    var parentBox = modalContent.getBoundingClientRect();
+    var w = noBtn.offsetWidth;
+    var h = noBtn.offsetHeight;
+    var maxX = Math.max(10, parentBox.width - w - 24);
+    var maxY = Math.max(10, parentBox.height - h - 24);
+    var newX = 12 + Math.random() * maxX;
+    var newY = 12 + Math.random() * maxY;
+    noBtn.style.left = newX + 'px';
+    noBtn.style.top = newY + 'px';
+    dodgeCount = Math.min(dodgeCount + 1, 8);
+    var scale = Math.max(0.55, 1 - dodgeCount * 0.055);
+    noBtn.style.transform = 'scale(' + scale + ')';
+  }
+
+  modalContent.addEventListener('mousemove', function(e){
+    if(!modalContent.classList.contains('opened') || modal.classList.contains('celebrating') || dodging) return;
+    var rect = noBtn.getBoundingClientRect();
+    var cx = rect.left + rect.width / 2;
+    var cy = rect.top + rect.height / 2;
+    var dist = Math.hypot(e.clientX - cx, e.clientY - cy);
+    if(dist < 90){
+      dodging = true;
+      dodgeNo();
+      setTimeout(function(){ dodging = false; }, 260);
+    }
+  });
+  noBtn.addEventListener('touchstart', function(e){ e.preventDefault(); dodgeNo(); }, {passive:false});
+  noBtn.addEventListener('click', function(e){ e.preventDefault(); dodgeNo(); });
+
+  yesBtn.addEventListener('click', function(){
+    modal.classList.add('celebrating');
+    burstPetals();
+  });
+
+  function closeModal(){
+    modal.classList.remove('active');
+    modal.setAttribute('aria-hidden','true');
+  }
+  modal.addEventListener('click', function(e){
+    if(modal.classList.contains('celebrating') && !modalContent.contains(e.target)){
+      closeModal();
+    }
+  });
+  document.getElementById('modal-close').addEventListener('click', closeModal);
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && modal.classList.contains('active') && modal.classList.contains('celebrating')){
+      closeModal();
+    }
+  });
+
+  function burstPetals(){
+    var container = document.getElementById('burst-container');
+    for(var i = 0; i < 22; i++){
+      var svg = document.createElementNS('http://www.w3.org/2000/svg','svg');
+      svg.setAttribute('viewBox','0 0 40 60');
+      svg.classList.add('burst-petal');
+      var angleDeg = Math.random() * 360;
+      var dist = 110 + Math.random() * 170;
+      svg.style.setProperty('--angle', angleDeg + 'deg');
+      svg.style.setProperty('--dist', dist + 'px');
+      svg.style.setProperty('--delay', (Math.random() * 0.35) + 's');
+      svg.style.color = (i % 2 === 0) ? 'var(--pink)' : 'var(--red)';
+      var use = document.createElementNS('http://www.w3.org/2000/svg','use');
+      use.setAttribute('href','#i-petal');
+      svg.appendChild(use);
+      container.appendChild(svg);
+    }
+  }
+})();
+</script>
+</body>
+</html>
